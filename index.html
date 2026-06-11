@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yılan Kıvrımlı Yol Oyunu - Modern Board Game</title>
+    <!-- Google Fonts: Outfit & Orbitron for futuristic modern gaming feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800;900&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Ambient background glows -->
+        <div class="glow-bg glow-1"></div>
+        <div class="glow-bg glow-2"></div>
+
+        <header class="game-header">
+            <h1 class="logo-text">SNAKE<span>50</span></h1>
+            <p class="tagline">Kıvrımlı Yılan Yolu Macerası</p>
+        </header>
+
+        <main class="game-layout">
+            <!-- Left Panel: Controls & Information -->
+            <section class="sidebar-panel glass-card">
+                <div class="turn-indicator" id="turn-indicator">
+                    <div class="turn-avatar p1-active" id="active-player-color"></div>
+                    <div class="turn-text">
+                        <span class="label">SIRA HANGİ OYUNCUDA?</span>
+                        <span class="value" id="active-player-name">OYUNCU 1</span>
+                    </div>
+                </div>
+
+                <!-- Players Stats -->
+                <div class="players-stats">
+                    <div class="player-card glass-card p1-card active" id="p1-card">
+                        <div class="player-header">
+                            <span class="player-dot p1-dot"></span>
+                            <h3>Oyuncu 1</h3>
+                        </div>
+                        <div class="player-info">
+                            <div class="info-item">
+                                <span class="info-label">Konum:</span>
+                                <span class="info-value text-glow-p1" id="p1-pos">1</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Zar Sayısı:</span>
+                                <span class="info-value" id="p1-rolls">0</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Yutulma:</span>
+                                <span class="info-value" id="p1-swallows">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="player-card glass-card p2-card" id="p2-card">
+                        <div class="player-header">
+                            <span class="player-dot p2-dot"></span>
+                            <h3>Oyuncu 2</h3>
+                        </div>
+                        <div class="player-info">
+                            <div class="info-item">
+                                <span class="info-label">Konum:</span>
+                                <span class="info-value text-glow-p2" id="p2-pos">1</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Zar Sayısı:</span>
+                                <span class="info-value" id="p2-rolls">0</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Yutulma:</span>
+                                <span class="info-value" id="p2-swallows">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive 3D Dice Area -->
+                <div class="dice-section glass-card">
+                    <div class="scene">
+                        <div class="cube" id="dice-cube">
+                            <!-- Dice Faces -->
+                            <div class="cube__face cube__face--1">
+                                <span class="dot"></span>
+                            </div>
+                            <div class="cube__face cube__face--2">
+                                <span class="dot"></span>
+                                <span class="dot"></span>
+                            </div>
+                            <div class="cube__face cube__face--3">
+                                <span class="dot"></span>
+                                <span class="dot"></span>
+                                <span class="dot"></span>
+                            </div>
+                            <div class="cube__face cube__face--4">
+                                <div class="dot-row">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <div class="dot-row">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                            </div>
+                            <div class="cube__face cube__face--5">
+                                <div class="dot-row">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <div class="dot-row-center">
+                                    <span class="dot"></span>
+                                </div>
+                                <div class="dot-row">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                            </div>
+                            <div class="cube__face cube__face--6">
+                                <div class="dot-row">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <div class="dot-row">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <div class="dot-row">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="roll-btn text-glow" id="roll-button">ZAR AT</button>
+                    <div class="roll-result" id="roll-result-text">Sıra sende! Zara bas veya tıkla.</div>
+                </div>
+
+                <!-- Game Logs -->
+                <div class="logs-section glass-card">
+                    <h4>Oyun Geçmişi</h4>
+                    <div class="logs-container" id="logs-container">
+                        <div class="log-entry system-msg">Yılan Macerası Başladı! Zar atarak ilerleyin.</div>
+                    </div>
+                </div>
+
+                <!-- Actions Menu -->
+                <div class="action-buttons">
+                    <button class="control-btn secondary-btn" id="restart-button">Yeniden Başlat</button>
+                    <button class="control-btn secondary-btn mute-btn" id="mute-button">
+                        <span class="icon">🔊</span> Ses Açık
+                    </button>
+                </div>
+            </section>
+
+            <!-- Center Panel: The Snake Board -->
+            <section class="board-panel glass-card">
+                <div class="board-wrapper" id="board-wrapper">
+                    <!-- SVG Winding Snake Board -->
+                    <svg id="game-svg" viewBox="0 0 1000 800" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <!-- Snake Body Gradient -->
+                            <linearGradient id="snake-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#05c46b" />
+                                <stop offset="50%" stop-color="#0be881" />
+                                <stop offset="100%" stop-color="#05c46b" />
+                            </linearGradient>
+                            
+                            <!-- Player 1 Gradient & Glow -->
+                            <linearGradient id="p1-token-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#a55eea" />
+                                <stop offset="100%" stop-color="#6f11da" />
+                            </linearGradient>
+                            <filter id="p1-glow-filter" x="-35%" y="-35%" width="170%" height="170%">
+                                <feGaussianBlur stdDeviation="5" result="blur" />
+                                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                            </filter>
+
+                            <!-- Player 2 Gradient & Glow -->
+                            <linearGradient id="p2-token-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fa8231" />
+                                <stop offset="100%" stop-color="#d35400" />
+                            </linearGradient>
+                            <filter id="p2-glow-filter" x="-35%" y="-35%" width="170%" height="170%">
+                                <feGaussianBlur stdDeviation="5" result="blur" />
+                                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                            </filter>
+                            
+                            <!-- Glowing Tile Shadow Filter -->
+                            <filter id="glow-filter" x="-20%" y="-20%" width="140%" height="140%">
+                                <feGaussianBlur stdDeviation="6" result="blur" />
+                                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                            </filter>
+                            
+                            <!-- Red Hazard Glow Filter -->
+                            <filter id="hazard-glow" x="-25%" y="-25%" width="150%" height="150%">
+                                <feGaussianBlur stdDeviation="8" result="blur" />
+                                <feColorMatrix type="matrix" values="
+                                    1 0 0 0 1
+                                    0 0 0 0 0
+                                    0 0 0 0 0
+                                    0 0 0 1 0" />
+                                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                            </filter>
+                        </defs>
+                        
+                        <!-- Winding Snake Spine Path (will be drawn programmatically or predefined) -->
+                        <path id="snake-path" d="M 100,700 C 350,700 650,700 900,700 C 970,700 970,550 900,550 C 650,550 350,550 100,550 C 30,550 30,400 100,400 C 350,400 650,400 900,400 C 970,400 970,250 900,250 C 650,250 350,250 100,250 C 30,250 30,100 100,100 C 350,100 650,100 900,100" />
+                        
+                        <!-- Snake Body Shadow Layer -->
+                        <path id="snake-body-shadow" d="" />
+                        
+                        <!-- Snake Body Border Layer -->
+                        <path id="snake-body-border" d="" />
+                        
+                        <!-- Snake Body Main Layer -->
+                        <path id="snake-body" d="" />
+                        
+                        <!-- Snake Head Details (at tile 50, facing right) -->
+                        <g id="snake-head-g">
+                            <!-- Tongue -->
+                            <path d="M 925,100 L 965,100 M 965,100 L 973,94 M 965,100 L 973,106" stroke="#eb3b5a" stroke-width="4" stroke-linecap="round" fill="none" />
+                            <!-- Head Base -->
+                            <ellipse cx="925" cy="100" rx="30" ry="22" fill="url(#snake-gradient)" stroke="#02572f" stroke-width="3" />
+                            <!-- Glowing Eyes -->
+                            <circle cx="932" cy="91" r="5.5" fill="#ffeaa7" />
+                            <circle cx="932" cy="91" r="2.5" fill="#000" />
+                            <circle cx="932" cy="109" r="5.5" fill="#ffeaa7" />
+                            <circle cx="932" cy="109" r="2.5" fill="#000" />
+                        </g>
+
+                        <!-- Snake Tail Details (at tile 1, pointing left) -->
+                        <path id="snake-tail" d="M 100,678 L 30,700 L 100,722 Z" fill="url(#snake-gradient)" stroke="#02572f" stroke-width="3" stroke-linejoin="round" />
+                        
+                        <!-- Hazard connection lines from multiples of 8 back to tile 1 -->
+                        <g id="hazard-lines"></g>
+
+                        <!-- Board Tiles (drawn programmatically) -->
+                        <g id="tiles-group"></g>
+
+                        <!-- Player Tokens integrated in SVG -->
+                        <g id="svg-tokens">
+                            <g id="p1-token-svg" class="svg-token p1-token-group">
+                                <circle id="p1-token-circle" cx="-50" cy="-50" r="16.5" fill="url(#p1-token-grad)" stroke="#ffffff" stroke-width="2.5" filter="url(#p1-glow-filter)" />
+                                <text id="p1-token-text" x="-50" y="-50" class="svg-token-inner">1</text>
+                            </g>
+                            <g id="p2-token-svg" class="svg-token p2-token-group">
+                                <circle id="p2-token-circle" cx="-50" cy="-50" r="16.5" fill="url(#p2-token-grad)" stroke="#ffffff" stroke-width="2.5" filter="url(#p2-glow-filter)" />
+                                <text id="p2-token-text" x="-50" y="-50" class="svg-token-inner">2</text>
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Victory Overlay Modal -->
+        <div class="victory-modal" id="victory-modal">
+            <canvas id="confetti-canvas"></canvas>
+            <div class="victory-card glass-card">
+                <div class="crown-icon">👑</div>
+                <h2 id="winner-title">TEBRİKLER!</h2>
+                <p id="winner-details">Oyuncu 1 oyunu kazandı!</p>
+                <div class="victory-stats">
+                    <div class="stat">
+                        <span class="stat-label">Toplam Zar</span>
+                        <span class="stat-val" id="winner-rolls">12</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Yutulma</span>
+                        <span class="stat-val text-red" id="winner-swallows">2</span>
+                    </div>
+                </div>
+                <button class="play-again-btn" id="play-again-button">Tekrar Oyna</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
